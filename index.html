@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="原创网页数据新闻：我们抓取了公开招聘平台岗位广告，观察AI提及、初级/入门信号与经验门槛，讲述年轻人的第一级职业台阶。">
+  <meta name="theme-color" content="#0d3f3b">
+  <title>AI没有消灭职业，却抽走了新人的台阶｜原创数据新闻</title>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true">
+    <span id="progressBar"></span>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="masthead">
+      <a class="brand" href="#top" aria-label="第一级，返回顶部">
+        <span class="brand-mark" aria-hidden="true">1</span>
+        <span class="brand-copy">
+          <strong>第一级</strong>
+          <small>THE FIRST RUNG</small>
+        </span>
+      </a>
+      <p class="edition">数据新闻 · 原创岗位样本实验</p>
+      <p class="issue">2026.12 / 深度</p>
+    </div>
+    <nav class="chapter-nav" aria-label="章节导航">
+      <a href="#data-lab">01 采集</a>
+      <a href="#original-data">02 发现</a>
+      <a href="#macro">03 对照</a>
+      <a href="#exposure">04 结构</a>
+      <a href="#ladder">05 门槛</a>
+      <a href="#rework">06 重组</a>
+      <a href="#world">07 全球</a>
+      <a href="#people">08 人物</a>
+      <a href="#evidence">09 证据</a>
+    </nav>
+  </header>
+
+  <aside class="side-rail" aria-label="桌面章节进度">
+    <span class="side-rail-label">CHAPTERS</span>
+    <a href="#data-lab"><b>01</b><i>采集</i></a>
+    <a href="#original-data"><b>02</b><i>发现</i></a>
+    <a href="#macro"><b>03</b><i>对照</i></a>
+    <a href="#exposure"><b>04</b><i>结构</i></a>
+    <a href="#ladder"><b>05</b><i>门槛</i></a>
+    <a href="#rework"><b>06</b><i>重组</i></a>
+    <a href="#world"><b>07</b><i>全球</i></a>
+    <a href="#people"><b>08</b><i>人物</i></a>
+    <a href="#evidence"><b>09</b><i>证据</i></a>
+  </aside>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-media" src="assets/images/hero-team.jpg" alt="年轻人在长桌旁使用笔记本电脑协作讨论" fetchpriority="high" data-parallax>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="hero-kicker">原创数据采集 · AI 与年轻人的第一份工作</p>
+        <h1 id="hero-title">AI没有消灭职业，<br><span>却抽走了新人的台阶</span></h1>
+        <p class="hero-deck">我们抓取了公开招聘平台上的岗位广告，再把它与宏观报告放在一起：AI 被越来越频繁地写进岗位描述，但“欢迎新人”为什么仍难被看见？</p>
+        <div class="hero-meta">
+          <span>数据新闻</span>
+          <span>2026年12月</span>
+          <span>原创采集 Remote OK / Remotive · 对照 WEF / Stanford / CEISD</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#macro" aria-label="向下阅读正文">
+        <span>向下阅读</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <section class="metric-strip" aria-label="核心数据">
+      <div class="metric-item">
+        <strong data-bind="overall.n">—</strong>
+        <span>条独立招聘广告（原创采集）</span>
+      </div>
+      <div class="metric-item">
+        <strong><span data-bind="overall.ai_rate">—</span></strong>
+        <span>岗位描述提及 AI、机器学习或自动化</span>
+      </div>
+      <div class="metric-item">
+        <strong><span data-bind="overall.entry_rate">—</span></strong>
+        <span>岗位出现初级 / 入门标题或描述信号</span>
+      </div>
+      <div class="metric-item">
+        <strong>1,270<small>万</small></strong>
+        <span>2026届高校毕业生进入就业市场</span>
+      </div>
+      <p class="metric-note">原创样本来自 Remote OK 与 Remotive 公开接口，采集日期 2026-12-28；高校毕业生数据据策划文档援引公开口径。不同数据源口径不同，分开展示，不做机械相加。</p>
+    </section>
+
+    <article class="feature">
+      <section class="chapter chapter-data" id="data-lab">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">01</span>
+            <p class="chapter-label">采集</p>
+            <p class="chapter-thesis">先看真实岗位，再讨论“AI会不会抢工作”。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head section-head-dark" data-reveal>
+              <p class="eyebrow">原创数据实验 · 浏览器自动化采集</p>
+              <h2>一条招聘广告，<br>怎样变成一道门槛？</h2>
+              <p class="lede">与其只重复宏观数字，我们决定先看企业实际写了什么。2026 年 12 月 28 日，我们抓取了两家公开招聘平台的岗位广告，并把每一条广告拆成可比较的字段。</p>
+            </header>
+
+            <div id="dataLoadStatus" class="data-load-status" hidden></div>
+
+            <div class="scene-grid" data-reveal>
+              <div class="scene-copy">
+                <p class="eyebrow">报道从一个真实岗位开始</p>
+                <h3>“会 AI”被写进要求，但“欢迎新人”写在哪里？</h3>
+                <p class="scene-drop">先别急着问 AI 会不会抢走工作。先看一份正在招人的岗位启事，看看企业究竟在要什么人，又把哪些门槛藏进了字里行间。</p>
+                <p id="dataNarrativeIntro">正在读取本地采集快照并清洗岗位字段……</p>
+                <p id="dataNarrativeSummary">数据在浏览器内完成去重、分类与统计；原始 JSON 和分析口径均保留在页面数据目录中。</p>
+                <blockquote class="scene-quote">AI 出现在招聘启事里，不等于职业消失；真正的问题是，谁会因为这道新门槛被挡在外面。</blockquote>
+              </div>
+              <aside class="scene-job" id="sceneJob" aria-live="polite">
+                <p class="scene-loading">正在解析样本……</p>
+              </aside>
+            </div>
+
+            <figure class="data-pipeline" data-reveal aria-labelledby="pipeline-title">
+              <div class="figure-head">
+                <div>
+                  <p class="eyebrow">原创图表 01 · 采集与清洗漏斗</p>
+                  <h3 id="pipeline-title">从原始记录到分析样本</h3>
+                </div>
+                <span class="unit-label">采集日期：2026-12-28</span>
+              </div>
+              <div class="pipeline-flow">
+                <div class="pipeline-node">
+                  <span>01 / 抓取请求</span>
+                  <strong data-bind="meta.requests">—</strong>
+                  <small>Remote OK 1 次 + Remotive 14 个分类请求</small>
+                </div>
+                <i aria-hidden="true">→</i>
+                <div class="pipeline-node">
+                  <span>02 / 原始记录</span>
+                  <strong data-bind="meta.rawRows">—</strong>
+                  <small>含接口条款说明与分类请求的重复返回</small>
+                </div>
+                <i aria-hidden="true">→</i>
+                <div class="pipeline-node">
+                  <span>03 / 重复移除</span>
+                  <strong><span data-bind="meta.remotiveRepeatedRows">—</span><em>+</em><span data-bind="meta.crossSourceDuplicates">—</span></strong>
+                  <small>Remotive 分类重复返回 + 跨源重复</small>
+                </div>
+                <i aria-hidden="true">→</i>
+                <div class="pipeline-node final">
+                  <span>04 / 有效样本</span>
+                  <strong data-bind="meta.finalN">—</strong>
+                  <small>标题、公司、链接完整的独立岗位广告</small>
+                </div>
+              </div>
+              <figcaption>采集方式：使用 Edge 无头浏览器在真实页面上下文中调用公开接口，保存原始 JSON 后再进行清洗。Remotive 的 14 个分类参数请求返回同一批 10 条岗位，因此仅在样本中保留一次；清洗过程与原始文件均可复核。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-original" id="original-data">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">02</span>
+            <p class="chapter-label">发现</p>
+            <p class="chapter-thesis">AI 是显眼词，初级/入门信号却常常沉默。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head" data-reveal>
+              <p class="eyebrow">原创图表 · 多维度交叉分析</p>
+              <h2>AI 被写进岗位，<br>入口却写得很含糊</h2>
+              <p class="lede">我们把岗位族、AI 提及、初级/入门信号、经验年限和培养支持拆开比较。结论并非“AI 只招资深人士”，而是：AI 已经成为岗位语言的一部分，但新人入口很少被清晰写明。</p>
+            </header>
+
+            <figure class="viz-frame family-figure" data-reveal aria-labelledby="family-title">
+              <div class="figure-head">
+                <div>
+                  <p class="eyebrow">原创图表 02 · 岗位族对比</p>
+                  <h3 id="family-title">不同岗位族，谁更常提到 AI？谁更像在招新人？</h3>
+                </div>
+                <div class="family-metrics" role="group" aria-label="切换岗位族比较指标">
+                  <button class="family-metric-btn is-active" type="button" data-metric="ai_rate" aria-pressed="true">AI 提及率</button>
+                  <button class="family-metric-btn" type="button" data-metric="entry_rate" aria-pressed="false">初级/入门信号率</button>
+                  <button class="family-metric-btn" type="button" data-metric="learning_rate" aria-pressed="false">培养支持率</button>
+                  <button class="family-metric-btn" type="button" data-metric="senior_rate" aria-pressed="false">资深/管理信号</button>
+                </div>
+              </div>
+              <div class="family-chart" id="familyChart" aria-live="polite">
+                <p class="chart-loading">正在计算岗位族指标……</p>
+              </div>
+              <p class="chart-note" id="familyChartNote"></p>
+              <figcaption>样本为该次抓取所得公开招聘广告，岗位族依据标题、来源分类与标签规则判定；同一岗位只归入一个岗位族。每组右侧 n 为组内样本量，样本较小的岗位族不宜过度外推。</figcaption>
+            </figure>
+
+            <aside class="finding-strip" id="originalFinding" data-reveal>
+              <p class="eyebrow">从数据里读出一句话</p>
+              <p>正在生成发现摘要……</p>
+            </aside>
+
+            <div class="original-pair">
+              <figure class="viz-frame experience-figure" data-reveal aria-labelledby="experience-title">
+                <div class="figure-head">
+                  <div>
+                    <p class="eyebrow">原创图表 03 · 经验门槛</p>
+                    <h3 id="experience-title">招聘广告里，最低经验年限写了多少？</h3>
+                  </div>
+                </div>
+                <div class="experience-bar" id="experienceBar" aria-label="岗位最低经验年限分布"></div>
+                <div class="experience-legend" id="experienceLegend"></div>
+                <p class="chart-insight" id="experienceInsight"></p>
+                <figcaption>仅统计正文、要求或资格描述中可识别的最低年限表达；未写明年限不等于不要求经验。</figcaption>
+              </figure>
+
+              <figure class="viz-frame cross-figure" data-reveal aria-labelledby="cross-title">
+                <div class="figure-head">
+                  <div>
+                    <p class="eyebrow">原创图表 04 · 反面举证</p>
+                    <h3 id="cross-title">提到 AI 的岗位，更排斥新人吗？</h3>
+                  </div>
+                </div>
+                <div class="cross-tab" id="crossTab" aria-live="polite"><p class="chart-loading">正在交叉统计……</p></div>
+                <p class="chart-insight" id="crossInsight"></p>
+                <figcaption>“AI 提及”为文本关键词信号，“初级/入门信号”包括 entry-level、junior、assistant、associate、graduate、intern、trainee 等；两者均为招聘广告语言，不等同于真实录用结果。</figcaption>
+              </figure>
+            </div>
+
+            <section class="job-explorer" data-reveal aria-labelledby="explorer-title">
+              <header class="explorer-head">
+                <div>
+                  <p class="eyebrow">原创图表 05 · 样本证据检索</p>
+                  <h3 id="explorer-title">回到原广告，看看数据是怎样被编码的</h3>
+                </div>
+                <p>可筛选岗位族、AI 提及和初级/入门信号，并点击链接回到原招聘页面核对。</p>
+              </header>
+              <div class="explorer-controls">
+                <label>
+                  <span>岗位族</span>
+                  <select id="explorerFamily">
+                    <option value="all">全部岗位族</option>
+                  </select>
+                </label>
+                <label class="check-control"><input type="checkbox" id="explorerAi"><span>只看提及 AI</span></label>
+                <label class="check-control"><input type="checkbox" id="explorerEntry"><span>只看初级 / 入门信号</span></label>
+                <label class="search-control">
+                  <span>关键词</span>
+                  <input type="search" id="explorerSearch" placeholder="如 AI、support、designer">
+                </label>
+              </div>
+              <div class="explorer-meta"><span id="explorerCount">正在筛选……</span><span>最多显示前 9 条匹配记录</span></div>
+              <div class="job-cards" id="jobCards" aria-live="polite"></div>
+              <p class="explorer-empty" id="explorerEmpty" hidden>没有符合条件的岗位，请调整筛选条件。</p>
+              <p class="explorer-disclaimer">页面仅展示自动提取的短摘录和指向原招聘广告的链接；岗位可能已下线或更新，样本用于本次课程作品分析。</p>
+            </section>
+
+            <aside class="counter-evidence" data-reveal>
+              <div>
+                <p class="eyebrow">反面证据 / 防止过度解读</p>
+                <h3>AI 不是“新人清退器”的同义词</h3>
+              </div>
+              <div>
+                <p>当岗位提到 AI，可能意味着企业要求员工<strong>使用 AI 提高效率</strong>，也可能意味着软件产品本身与 AI 有关；它不等于“这份工作消失”。同样，许多没有提 AI 的岗位也可能因预算、组织结构或业务周期缩减招聘。</p>
+                <p>这组自采样本只能回答“招聘广告如何表述门槛”，不能证明“AI 导致某个具体新人被拒绝”。需要与宏观数据、企业访谈和个体经历交叉验证。</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <div class="data-ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-group">
+            <span><b data-bind="overall.n">—</b> 条有效招聘广告</span>
+            <span><b data-bind="overall.ai_rate">—</b> 提及 AI / 自动化</span>
+            <span><b data-bind="overall.entry_rate">—</b> 出现初级/入门信号</span>
+            <span><b data-bind="overall.years_known_rate">—</b> 写出可识别经验年限</span>
+            <span>采集日期 2026-12-28</span>
+          </div>
+          <div class="ticker-group">
+            <span><b data-bind="overall.n">—</b> 条有效招聘广告</span>
+            <span><b data-bind="overall.ai_rate">—</b> 提及 AI / 自动化</span>
+            <span><b data-bind="overall.entry_rate">—</b> 出现初级/入门信号</span>
+            <span><b data-bind="overall.years_known_rate">—</b> 写出可识别经验年限</span>
+            <span>采集日期 2026-12-28</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="chapter chapter-intro" id="macro">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">03</span>
+            <p class="chapter-label">对照</p>
+            <p class="chapter-thesis">职业没有整体消失，入口却在收窄。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head" data-reveal>
+              <p class="eyebrow">宏观报告对照</p>
+              <h2>第一份工作，正在失去它的第一课</h2>
+              <p class="lede">过去，年轻人先做那些看起来“不够重要”的事：核对表格、整理纪要、回复标准咨询、修改小 bug。它们不是职业的全部，却是把学校知识变成工作判断的练习场。</p>
+            </header>
+
+            <div class="prose-grid" data-reveal>
+              <p class="dropcap">上海科技大学 CEISD 基于 2022 年至 2026 年 7 月主流招聘平台 7.43 亿条原始数据发布的报告显示，26.6% 的招聘岗位落入“高暴露低互补”的替代压力区。但“职业消失论”并不成立：约 2100 万个岗位由任务重组而生，占总招聘岗位的 18.6%。</p>
+              <div>
+                <p>一组数字指向压力，另一组数字指向重组。真正发生变化的是岗位内部的任务分配：AI 大模型先接走了标准化的环节，企业随之重新定义“新人来了先做什么”。</p>
+                <p>宏观上，职业仍在；微观上，新人从简单任务积累判断力的路径正在被绕过。第一份工作不只是收入起点，更是进入职业共同体的入口。</p>
+              </div>
+            </div>
+
+            <aside class="cross-validation-note" data-reveal>
+              <p class="eyebrow">两种证据，怎样互相校验</p>
+              <p>前面的原创样本观察的是<strong>招聘广告怎样写门槛</strong>；CEISD 等宏观报告回答的是<strong>岗位与任务结构发生了什么变化</strong>。两者层级和口径不同，不能相加，但可以互相校验：一个看“企业怎样表达需求”，一个看“需求在整体市场中怎样迁移”。</p>
+            </aside>
+
+            <blockquote class="pullquote" data-reveal>
+              <p>岗位还在，不代表入口还在。</p>
+              <cite>本报道核心问题</cite>
+            </blockquote>
+
+            <figure class="dual-rail" data-reveal aria-labelledby="rail-title">
+              <div class="figure-head">
+                <div>
+                  <p class="eyebrow">交互图表 · 双轨比例尺</p>
+                  <h3 id="rail-title">100 个招聘岗位里的两条轨迹</h3>
+                </div>
+                <p class="figure-hint">每格代表 1 个岗位；向下滚动时点亮</p>
+              </div>
+              <div class="rail-legend" aria-label="图例">
+                <span><i class="legend-dot pressure"></i>高暴露—低互补岗位</span>
+                <span><i class="legend-dot creation"></i>任务重组新增岗位</span>
+                <span><i class="legend-dot empty"></i>其余岗位</span>
+              </div>
+              <div class="rail-row" id="railExposure" data-fill="27" role="img" aria-label="在100个招聘岗位中，约27个落入高暴露低互补替代压力区，对应26.6%">
+                <div class="rail-copy">
+                  <strong>26.6%</strong>
+                  <span>替代压力区</span>
+                </div>
+                <div class="rail-grid" aria-hidden="true"></div>
+              </div>
+              <div class="rail-row" id="railCreated" data-fill="19" role="img" aria-label="在100个招聘岗位中，约19个由任务重组新增，对应18.6%">
+                <div class="rail-copy">
+                  <strong>18.6%</strong>
+                  <span>重组新增岗位</span>
+                </div>
+                <div class="rail-grid" aria-hidden="true"></div>
+              </div>
+              <figcaption>注：为便于阅读，比例尺以整数格近似显示百分比。两条指标来自同一总招聘岗位口径，但文档未说明二者互斥，不应相加，也不应理解为同一张 100% 构成图。</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-map" id="exposure">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">04</span>
+            <p class="chapter-label">结构</p>
+            <p class="chapter-thesis">压力先落在可标准化、低互补的任务上。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head" data-reveal>
+              <p class="eyebrow">岗位暴露地图</p>
+              <h2>哪些岗位先感到挤压？</h2>
+              <p class="lede">把“AI 暴露程度”和“人类互补程度”放在同一张图上，岗位分化更清楚：右下角是替代压力区，右上角是人机协同区。</p>
+            </header>
+
+            <figure class="viz-frame map-figure" data-reveal aria-labelledby="map-title">
+              <div class="figure-head">
+                <div>
+                  <p class="eyebrow">交互图表 · 四象限气泡图</p>
+                  <h3 id="map-title">点击岗位，查看新人任务如何变化</h3>
+                </div>
+                <div class="filter-pills" role="group" aria-label="按岗位类别筛选">
+                  <button class="filter-pill is-active" type="button" data-filter="all">全部</button>
+                  <button class="filter-pill" type="button" data-filter="support">事务与支持</button>
+                  <button class="filter-pill" type="button" data-filter="tech">技术</button>
+                  <button class="filter-pill" type="button" data-filter="content">内容与业务</button>
+                  <button class="filter-pill" type="button" data-filter="people">人际服务</button>
+                </div>
+              </div>
+
+              <div class="map-layout">
+                <div class="map-canvas">
+                  <svg id="exposureMap" viewBox="0 0 760 520" role="img" aria-labelledby="svg-map-title svg-map-desc">
+                    <title id="svg-map-title">岗位AI暴露程度与人类互补程度示意四象限图</title>
+                    <desc id="svg-map-desc">横轴表示AI暴露程度，纵轴表示人类互补程度。右下角为替代压力区，右上角为互补协同区。</desc>
+                    <rect class="quadrant q-low-low" x="72" y="252" width="324" height="204"></rect>
+                    <rect class="quadrant q-high-low" x="396" y="252" width="324" height="204"></rect>
+                    <rect class="quadrant q-low-high" x="72" y="48" width="324" height="204"></rect>
+                    <rect class="quadrant q-high-high" x="396" y="48" width="324" height="204"></rect>
+                    <g class="map-grid" aria-hidden="true">
+                      <line x1="72" y1="150" x2="720" y2="150"></line>
+                      <line x1="72" y1="354" x2="720" y2="354"></line>
+                      <line x1="234" y1="48" x2="234" y2="456"></line>
+                      <line x1="558" y1="48" x2="558" y2="456"></line>
+                      <line class="axis-mid" x1="72" y1="252" x2="720" y2="252"></line>
+                      <line class="axis-mid" x1="396" y1="48" x2="396" y2="456"></line>
+                    </g>
+                    <g class="quadrant-labels" aria-hidden="true">
+                      <text x="92" y="76">低暴露 · 高互补</text>
+                      <text x="420" y="76">高互补协同区</text>
+                      <text x="92" y="438">低暴露 · 低互补</text>
+                      <text class="pressure-label" x="420" y="438">替代压力区</text>
+                    </g>
+                    <text class="axis-title" x="396" y="500" text-anchor="middle">AI 暴露程度（低 → 高）</text>
+                    <text class="axis-title" transform="translate(26 252) rotate(-90)" text-anchor="middle">人类互补程度（低 → 高）</text>
+                    <g id="mapPoints"></g>
+                  </svg>
+                  <div class="map-mobile-picker">
+                    <label for="jobSelect">选择岗位</label>
+                    <select id="jobSelect"></select>
+                  </div>
+                </div>
+
+                <aside class="map-detail" aria-live="polite">
+                  <p class="detail-group" id="mapJobGroup">事务与支持 · 替代压力区</p>
+                  <h4 id="mapJobTitle">客服支持</h4>
+                  <p class="detail-reason" id="mapReason">标准问答、订单查询和工单分类可被快速自动化；复杂投诉仍需人情判断。</p>
+                  <div class="meter-row">
+                    <span>AI 暴露</span>
+                    <div class="meter"><i id="mapExposureBar" style="width:88%"></i></div>
+                    <b id="mapExposureValue">88</b>
+                  </div>
+                  <div class="meter-row">
+                    <span>人类互补</span>
+                    <div class="meter"><i class="teal" id="mapComplementBar" style="width:24%"></i></div>
+                    <b id="mapComplementValue">24</b>
+                  </div>
+                  <div class="edge-note">
+                    <span>新人的入口变化</span>
+                    <p id="mapEdge">过去新人从熟悉话术、处理重复咨询入门，现在这些任务最先被聊天机器人承接。</p>
+                  </div>
+                </aside>
+              </div>
+
+              <figcaption>注：本图为依据公开报告结论与岗位任务特征绘制的示意定位，气泡大小表示入门任务的可标准化程度，并非 CEISD 或 NSD 原始指数赋值。</figcaption>
+            </figure>
+
+            <aside class="research-note" data-reveal>
+              <strong>≈20<small>%</small></strong>
+              <div>
+                <p class="eyebrow">一项值得交叉参照的研究</p>
+                <h3>年轻软件开发者的入口收缩，已经出现在真实就业数据里</h3>
+                <p>斯坦福数字经济实验室对 22—25 岁软件开发者的研究发现：自 2022 年末高点以来，该群体就业人数下降约 20%，而资深开发者仍在增长。研究口径与中国招聘平台不同，但指向同一个问题：<strong>被削弱的是“刚入行”的位置。</strong></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-ladder is-before" id="ladder">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">05</span>
+            <p class="chapter-label">门槛</p>
+            <p class="chapter-thesis">练手任务消失，反馈链也随之缩短。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head section-head-dark" data-reveal>
+              <p class="eyebrow">成长机制信息图</p>
+              <h2>练手任务，本来是经验的入口</h2>
+              <p class="lede">新人不是先有判断力才被录用，而是在大量基础任务里逐渐获得判断力。现在，这条路径的第一级正在被自动化。</p>
+            </header>
+
+            <div class="ladder-controls" data-reveal>
+              <span>切换观察视角</span>
+              <div class="segmented" role="group" aria-label="切换成长阶梯状态">
+                <button class="is-active" type="button" data-ladder-view="before" aria-pressed="true">过去：阶梯连续</button>
+                <button type="button" data-ladder-view="now" aria-pressed="false">现在：第一级断裂</button>
+              </div>
+            </div>
+
+            <div class="ladder-board" data-reveal>
+              <div class="ladder-steps">
+                <article class="ladder-step" data-step="1">
+                  <span class="step-number">01</span>
+                  <div>
+                    <h3>任务练习</h3>
+                    <p>整理资料、回复标准问题、写基础代码、做周报纪要。从真实任务里认识业务。</p>
+                    <p class="step-now">AI 完成初稿与标准应答，新人审结果，亲手练习的量明显下降。</p>
+                  </div>
+                </article>
+                <article class="ladder-step" data-step="2">
+                  <span class="step-number">02</span>
+                  <div>
+                    <h3>获得反馈</h3>
+                    <p>资深同事修改、纠错、带教。错误变成手感，反馈变成经验。</p>
+                    <p class="step-now">反馈链看似更短，但新人没有亲自犯错，很难建立对任务的真实理解。</p>
+                  </div>
+                </article>
+                <article class="ladder-step" data-step="3">
+                  <span class="step-number">03</span>
+                  <div>
+                    <h3>独立负责</h3>
+                    <p>第一次完整负责一个模块、一位客户或一个小项目，能力被验证。</p>
+                    <p class="step-now">缺少前一步的铺垫，企业更不愿把完整任务交给没有“战绩”的新人。</p>
+                  </div>
+                </article>
+                <article class="ladder-step" data-step="4">
+                  <span class="step-number">04</span>
+                  <div>
+                    <h3>形成判断</h3>
+                    <p>能识别例外、做出取舍，并对结果负责，真正成为职业人。</p>
+                    <p class="step-now">判断力仍是稀缺能力，却被前置成招聘门槛：没有经验，就难以获得经验。</p>
+                  </div>
+                </article>
+              </div>
+
+              <aside class="ladder-aside">
+                <div class="ladder-aside-before">
+                  <p class="eyebrow">过去的隐性课程</p>
+                  <h3>每一级，都由真实任务铺成</h3>
+                  <p>基础工作并不“低端”。它把抽象知识变成情境判断，也让企业有机会观察谁值得继续培养。</p>
+                </div>
+                <div class="ladder-aside-now">
+                  <p class="eyebrow">被接走的第一级</p>
+                  <h3>AI 接走的不是一份工作，而是四类练习</h3>
+                  <ul class="practice-list">
+                    <li>标准应答</li>
+                    <li>资料整理</li>
+                    <li>样板生成</li>
+                    <li>初稿生产</li>
+                  </ul>
+                  <p>当这些环节不再经过新人，企业看到的是“成本下降”，新人失去的却是“允许不熟练”的空间。</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-rework" id="rework">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">06</span>
+            <p class="chapter-label">重组</p>
+            <p class="chapter-thesis">新岗位不是旧入口的自动升级。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head" data-reveal>
+              <p class="eyebrow">交互图表 · 任务拆解</p>
+              <h2>一个岗位被拆开，又重新长出来</h2>
+              <p class="lede">任务重组不是“AI 替代人”这么简单。标准化任务被接走，剩下的任务重新组合，形成更需要闭环能力的新岗位。</p>
+            </header>
+
+            <div class="rework-top" data-reveal>
+              <div class="role-tabs" role="tablist" aria-label="选择岗位案例">
+                <button class="role-tab is-active" type="button" role="tab" aria-selected="true" data-role="support">客服支持</button>
+                <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="operations">内容运营</button>
+                <button class="role-tab" type="button" role="tab" aria-selected="false" data-role="dev">初级开发</button>
+              </div>
+              <div class="rework-stat">
+                <strong>约 2100 万</strong>
+                <span>个岗位由任务重组而生，占总招聘岗位 18.6%</span>
+              </div>
+            </div>
+
+            <div class="viz-frame workflow-frame" data-reveal>
+              <div class="workflow-stage" id="roleStage" aria-live="polite">
+                <section class="workflow-column old">
+                  <span class="workflow-label">过去交给新人</span>
+                  <h3>客服支持</h3>
+                  <div class="task-stack">
+                    <span>背诵产品话术</span>
+                    <span>回复标准咨询</span>
+                    <span>查询订单进度</span>
+                    <span>录入与分派工单</span>
+                  </div>
+                </section>
+                <div class="workflow-arrow" aria-hidden="true">→</div>
+                <section class="workflow-column split">
+                  <span class="workflow-label">任务重新分配</span>
+                  <div class="task-split">
+                    <div>
+                      <h4>AI 接手</h4>
+                      <p>标准问答 · 订单查询 · 工单分类 · 话术草拟</p>
+                    </div>
+                    <div>
+                      <h4>人类留下</h4>
+                      <p>识别情绪与例外 · 处理投诉与协商 · 跨部门解决复杂问题</p>
+                    </div>
+                  </div>
+                </section>
+                <div class="workflow-arrow" aria-hidden="true">→</div>
+                <section class="workflow-column new">
+                  <span class="workflow-label">重组后的复合岗</span>
+                  <h3>服务体验运营</h3>
+                  <p class="new-role-desc">不再只“接咨询”，而是设计服务流程、训练和质检 AI、从对话数据中发现问题。</p>
+                  <div class="skill-chips">
+                    <span>情绪洞察</span>
+                    <span>流程设计</span>
+                    <span>AI 质检</span>
+                    <span>数据分析</span>
+                  </div>
+                </section>
+              </div>
+              <p class="workflow-note" id="workflowNote">新人入口变化：过去从背诵话术、接简单咨询开始；现在一开始就要理解例外、流程与 AI 的边界。</p>
+            </div>
+
+            <aside class="rework-caution" data-reveal>
+              <p class="eyebrow">别忽略这个悖论</p>
+              <p>“新增 2100 万岗位”并不意味着新人有更多入口。复合闭环岗要求更早展现判断、协作和跨任务能力，它可能同时创造新岗位、抬高旧门槛。</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-world" id="world">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">07</span>
+            <p class="chapter-label">信号</p>
+            <p class="chapter-thesis">岗位净增，与技能换代同时发生。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head section-head-dark" data-reveal>
+              <p class="eyebrow">全球参照 · WEF 2025</p>
+              <h2>不是没有新岗位，而是能力在换代</h2>
+              <p class="lede">世界经济论坛《未来就业报告 2025》预计，到 2030 年，全球将新增约 1.7 亿个岗位、消失约 9200 万个岗位，净增 7800 万个；与此同时，平均每位劳动者 39% 的现有技能将被重塑或淘汰。</p>
+            </header>
+
+            <div class="world-grid">
+              <figure class="job-echo" data-reveal aria-labelledby="echo-title">
+                <div class="figure-head">
+                  <div>
+                    <p class="eyebrow">2025—2030 预测</p>
+                    <h3 id="echo-title">岗位创造与替代的规模</h3>
+                  </div>
+                  <span class="unit-label">单位：百万个岗位</span>
+                </div>
+                <div class="echo-bars">
+                  <div class="echo-row">
+                    <span>新增岗位</span>
+                    <div class="echo-track"><i class="created" style="--bar-width:100%"></i></div>
+                    <strong>+170</strong>
+                  </div>
+                  <div class="echo-row">
+                    <span>消失岗位</span>
+                    <div class="echo-track"><i class="displaced" style="--bar-width:54.1%"></i></div>
+                    <strong>−92</strong>
+                  </div>
+                  <div class="echo-row">
+                    <span>净增长</span>
+                    <div class="echo-track"><i class="net" style="--bar-width:45.9%"></i></div>
+                    <strong>+78</strong>
+                  </div>
+                </div>
+                <figcaption>数据来源：World Economic Forum, <em>Future of Jobs Report 2025</em>。条形长度按 1.7 亿新增岗位等比例绘制。</figcaption>
+              </figure>
+
+              <figure class="people-100" data-reveal aria-labelledby="hundred-title">
+                <div class="figure-head">
+                  <div>
+                    <p class="eyebrow">如果世界劳动力是 100 人</p>
+                    <h3 id="hundred-title">59 人需要在 2030 年前接受培训</h3>
+                  </div>
+                </div>
+                <div class="hundred-layout">
+                  <div class="hundred-grid" id="hundredGrid" aria-label="100人培训需求点阵图"></div>
+                  <div class="hundred-legend">
+                    <div><i class="dot d-up"></i><strong>29</strong><span>可在现有岗位升级技能</span></div>
+                    <div><i class="dot d-move"></i><strong>19</strong><span>升级后可内部转岗</span></div>
+                    <div><i class="dot d-risk"></i><strong>11</strong><span>可能得不到所需培训</span></div>
+                    <div><i class="dot d-ok"></i><strong>41</strong><span>其余，预计无需新增培训</span></div>
+                  </div>
+                </div>
+                <figcaption>WEF 情景测算：59 名需要培训的人中，29 人可在本岗提升，19 人提升后可转岗，11 人面临培训缺口。点阵中每点代表 1 人。</figcaption>
+              </figure>
+            </div>
+
+            <div class="world-facts" data-reveal>
+              <div><strong>39%</strong><span>现有技能将在 2025—2030 年被重塑或淘汰</span></div>
+              <div><strong>63%</strong><span>雇主把“技能缺口”视为业务转型的最大障碍</span></div>
+              <div><strong>TOP 1</strong><span>“AI 与大数据”位列增长最快的技能之首</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-people" id="people">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">08</span>
+            <p class="chapter-label">人</p>
+            <p class="chapter-thesis">数据能看到门槛，采访才能看见人。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head" data-reveal>
+              <p class="eyebrow">报道缺口与人物追问</p>
+              <h2>数字告诉我们门槛在升，却没说掉队的人去了哪里</h2>
+              <p class="lede">现有平台数据缺少对“被挤出入门岗的人去了哪里”的追踪。以下不是虚构的受访者，而是本报道必须继续追问的三组人。</p>
+            </header>
+
+            <div class="people-lead" data-reveal>
+              <figure class="editorial-photo">
+                <img src="assets/images/students-library.jpg" alt="年轻人在图书馆书架前围坐讨论" data-parallax>
+                <figcaption>图书馆里的小组讨论。对许多年轻人来说，第一份工作不只是收入，更是进入职业共同体的入口。图为新闻配图。</figcaption>
+              </figure>
+              <div class="people-essay">
+                <p class="eyebrow">报道的未完成部分</p>
+                <h3>当“没有经验”成为原罪，经验又该从哪里来？</h3>
+                <p>招聘广告能记录岗位数量与经验要求，却记录不了一个年轻人投出多少份简历、如何改变计划，也记录不了他的收入预期怎样下降。</p>
+                <p>同样，平台数据无法说明企业内部为什么不再设置学习性任务。只有把企业、青年与高校三方的叙述放在一起，才能拼出“入口收缩”的完整因果链。</p>
+                <p class="people-gap"><strong>已知：</strong>入门任务正在被AI和系统重组。<br><strong>未知：</strong>被挤出入门岗的人去了哪里，收入与技能积累发生了什么变化。</p>
+              </div>
+            </div>
+
+            <div class="people-roles">
+              <article class="persona" data-reveal>
+                <figure>
+                  <img src="assets/images/students-table.jpg" alt="年轻人围坐桌边使用笔记本电脑交流">
+                  <figcaption>示意图</figcaption>
+                </figure>
+                <p class="persona-type">应届生 / 职场新人</p>
+                <h3>当第一份工作要求“两年经验”</h3>
+                <p>投递入口收窄，先就业再择业的路径变长。失去的不只是薪资，还有第一次获得专业反馈的资格。</p>
+                <details>
+                  <summary>展开 3 个必须追问的问题</summary>
+                  <ol>
+                    <li>你投递的岗位里，有多少写着“1—3 年经验”？</li>
+                    <li>企业是否要求你一开始就能独立交付？</li>
+                    <li>如果只能从 AI 产出的结果学起，你最担心失去哪种能力？</li>
+                  </ol>
+                </details>
+              </article>
+
+              <article class="persona" data-reveal>
+                <figure>
+                  <img src="assets/images/meeting-room.jpg" alt="团队成员围坐长桌讨论工作">
+                  <figcaption>示意图</figcaption>
+                </figure>
+                <p class="persona-type">企业 HR / 用人经理</p>
+                <h3>为什么不再设计“练手岗”</h3>
+                <p>企业得到的是效率，重新分配的是任务。需要追问：哪些初级任务被系统接走，企业还愿不愿意为非熟练者买单？</p>
+                <details>
+                  <summary>展开 3 个必须追问的问题</summary>
+                  <ol>
+                    <li>哪些原属于新人的任务被 AI 或系统接手？</li>
+                    <li>今年给新人的第一项任务，和三年前有什么不同？</li>
+                    <li>什么条件下，企业仍愿意为“边做边学”支付成本？</li>
+                  </ol>
+                </details>
+              </article>
+
+              <article class="persona" data-reveal>
+                <figure>
+                  <img src="assets/images/code-desk.jpg" alt="桌面上打开的笔记本电脑显示程序代码">
+                  <figcaption>示意图</figcaption>
+                </figure>
+                <p class="persona-type">高校教师 / 就业指导者</p>
+                <h3>课程如何追上岗位重组</h3>
+                <p>课堂教的是知识结构，企业要的是跨任务闭环。学生需要的不再只是工具熟练度，而是能在真实项目中试错的类学徒机会。</p>
+                <details>
+                  <summary>展开 3 个必须追问的问题</summary>
+                  <ol>
+                    <li>哪些“复合闭环能力”最难在课堂里替代？</li>
+                    <li>学生实习中最初级的任务是否正在减少？</li>
+                    <li>学校如何创造可验证、允许犯错的真实项目？</li>
+                  </ol>
+                </details>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter-evidence" id="evidence">
+        <div class="container chapter-grid">
+          <aside class="chapter-aside" data-reveal>
+            <span class="chapter-index">09</span>
+            <p class="chapter-label">证据</p>
+            <p class="chapter-thesis">说清楚“知道什么”，也承认“还不知道什么”。</p>
+          </aside>
+          <div class="chapter-content">
+            <header class="section-head" data-reveal>
+              <p class="eyebrow">交互图表 · 证据覆盖矩阵</p>
+              <h2>每个问题，究竟由谁来回答？</h2>
+              <p class="lede">招聘数据、指数模型与人物采访各有边界。点击矩阵中的任意格子，查看它能回答什么、又不能回答什么。</p>
+            </header>
+
+            <div class="evidence-layout" data-reveal>
+              <p class="evidence-swipe-hint">左右滑动查看完整矩阵与四类证据</p>
+              <div class="evidence-scroll">
+                <div class="evidence-grid" role="grid" aria-label="报道问题与证据来源矩阵">
+                  <div class="evidence-corner" role="columnheader">问题 / 来源</div>
+                  <div class="evidence-head" role="columnheader">招聘平台数据</div>
+                  <div class="evidence-head" role="columnheader">指数模型</div>
+                  <div class="evidence-head" role="columnheader">企业与高校访谈</div>
+                  <div class="evidence-head" role="columnheader">青年访谈</div>
+
+                  <div class="evidence-row-label" role="rowheader">收缩集中在哪些任务和岗位？</div>
+                  <button class="evidence-cell state-yes is-active" type="button" data-row="where" data-col="platform" data-state="yes" role="gridcell"><i>●</i><span>可直接回答</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="where" data-col="index" data-state="partial" role="gridcell"><i>◐</i><span>提供参照</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="where" data-col="org" data-state="partial" role="gridcell"><i>◐</i><span>解释机制</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="where" data-col="youth" data-state="partial" role="gridcell"><i>◐</i><span>补充感受</span></button>
+
+                  <div class="evidence-row-label" role="rowheader">企业为什么不再设计学习性任务？</div>
+                  <button class="evidence-cell state-no" type="button" data-row="why" data-col="platform" data-state="no" role="gridcell"><i>○</i><span>难以回答</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="why" data-col="index" data-state="partial" role="gridcell"><i>◐</i><span>提供线索</span></button>
+                  <button class="evidence-cell state-yes" type="button" data-row="why" data-col="org" data-state="yes" role="gridcell"><i>●</i><span>核心证据</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="why" data-col="youth" data-state="partial" role="gridcell"><i>◐</i><span>交叉印证</span></button>
+
+                  <div class="evidence-row-label" role="rowheader">被挤出入门岗的人去了哪里？</div>
+                  <button class="evidence-cell state-no" type="button" data-row="moved" data-col="platform" data-state="no" role="gridcell"><i>○</i><span>无法追踪</span></button>
+                  <button class="evidence-cell state-no" type="button" data-row="moved" data-col="index" data-state="no" role="gridcell"><i>○</i><span>无法追踪</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="moved" data-col="org" data-state="partial" role="gridcell"><i>◐</i><span>局部观察</span></button>
+                  <button class="evidence-cell state-partial" type="button" data-row="moved" data-col="youth" data-state="partial" role="gridcell"><i>◐</i><span>个案可答</span></button>
+                </div>
+              </div>
+
+              <aside class="evidence-detail" aria-live="polite">
+                <p class="eyebrow" id="evidenceSource">招聘平台数据</p>
+                <h3 id="evidenceTitle">收缩集中在哪些任务和岗位？</h3>
+                <p id="evidenceText">招聘广告可以定位行业、岗位、经验要求与发布变化，是观察结构性收缩的第一手材料；但招聘广告减少不等同于实际岗位消失。</p>
+                <div class="evidence-status" id="evidenceStatus">证据状态：可直接回答</div>
+              </aside>
+            </div>
+
+            <div class="limits-grid" data-reveal>
+              <div><span>01</span><strong>平台覆盖偏差</strong><p>线上招聘数据无法完整覆盖内部晋升、灵活用工和非平台招聘的中小企业。</p></div>
+              <div><span>02</span><strong>指数主观性</strong><p>AI 暴露指数依赖对“任务可自动化程度”的模型判断，存在测量误差。</p></div>
+              <div><span>03</span><strong>去向追踪缺失</strong><p>数据知道哪些入口收窄，却不知道被挤出者的职业轨迹与收入变化。</p></div>
+              <div><span>04</span><strong>发布时间滞后</strong><p>报告覆盖期与秋招实时变化之间存在时间差，需要用新数据持续更新。</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-band" aria-labelledby="closing-title">
+        <img src="assets/images/graduation.jpg" alt="一群毕业生在天空下抛起学位帽" data-parallax>
+        <div class="closing-scrim" aria-hidden="true"></div>
+        <div class="closing-copy" data-reveal>
+          <p class="eyebrow">结语</p>
+          <h2 id="closing-title">AI没有消灭职业。<br>它正在改写的是：<br>一个人怎样成为职业人。</h2>
+          <p>如果第一级台阶消失，社会需要重新设计的，不只是一门课，也不只是一次招聘，而是让新手安全犯错、在真实任务中成长的空间。</p>
+        </div>
+      </section>
+
+      <section class="pathways" aria-labelledby="pathways-title">
+        <div class="container">
+          <header class="pathways-head" data-reveal>
+            <p class="eyebrow">下一程</p>
+            <h2 id="pathways-title">新入口，可能长什么样？</h2>
+            <p>WEF 2025 列出的技能信号显示，未来更值钱的不是一个永远正确的答案，而是提出好问题、调用 AI、验证结果并承担判断的人。</p>
+          </header>
+          <div class="pathway-grid">
+            <article data-reveal>
+              <span>01</span>
+              <h3>分析思维</h3>
+              <p>七成雇主将其视为 2025 年的核心技能。它决定你能否判断 AI 给出的答案是否值得相信。</p>
+            </article>
+            <article data-reveal>
+              <span>02</span>
+              <h3>AI 与大数据素养</h3>
+              <p>位列增长最快技能之首。重点不只是会用工具，而是能把模型接入真实工作流程。</p>
+            </article>
+            <article data-reveal>
+              <span>03</span>
+              <h3>创造性思维</h3>
+              <p>当生成变得廉价，定义问题、提出新组合与理解人的需求反而更稀缺。</p>
+            </article>
+            <article data-reveal>
+              <span>04</span>
+              <h3>终身学习</h3>
+              <p>39% 的技能需要更新。能持续重塑自己，可能比守住一个“稳定岗位”更重要。</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-intro">
+        <a class="brand brand-light" href="#top" aria-label="第一级，返回顶部">
+          <span class="brand-mark" aria-hidden="true">1</span>
+          <span class="brand-copy">
+            <strong>第一级</strong>
+            <small>THE FIRST RUNG</small>
+          </span>
+        </a>
+        <p>一项关于 AI、任务重组与年轻人职业入口的网页数据新闻。</p>
+        <p class="footer-author">两人小组作品：新闻24-1 杨正（202405003878）与张博浩（202405003876）</p>
+      </div>
+
+      <div class="footer-sources">
+        <h2>数据与报道来源</h2>
+        <ol>
+          <li><a href="https://remoteok.com/api" target="_blank" rel="noopener noreferrer">Remote OK Jobs API</a>：2026-12-28 采集，100 条岗位记录；本作品按其 API 条款注明来源并链接回原岗位页面。</li>
+          <li><a href="https://remotive.com/api/remote-jobs" target="_blank" rel="noopener noreferrer">Remotive Remote Jobs API</a>：2026-12-28 采集；14 个分类请求返回同一批 10 条岗位，去重后纳入样本。</li>
+          <li>上海科技大学 CEISD：《AI 时代的中国劳动力市场：从职业消失论到任务重组论》，2026 年 7 月（据策划文档援引）。</li>
+          <li>脉脉：《2026 春招求职行为洞察》，2026 年 3—4 月（据策划文档援引）。</li>
+          <li>猎聘等招聘平台分岗位招聘数据，2026 年 6—7 月（据策划文档援引）。</li>
+          <li>北京大学 NSD AI-LLM 暴露指数（据策划文档援引）。</li>
+          <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">World Economic Forum, Future of Jobs Report 2025</a>.</li>
+          <li><a href="https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/" target="_blank" rel="noopener noreferrer">Brynjolfsson, Chandar &amp; Chen, Canaries in the Coal Mine?</a>, Stanford Digital Economy Lab, 2025.</li>
+        </ol>
+      </div>
+
+      <div class="footer-notes">
+        <h2>口径与图片说明</h2>
+        <p><strong>原创数据：</strong>本页岗位统计由采集的 Remote OK / Remotive JSON 在浏览器内实时清洗、去重与计算；“提及 AI”与“初级/入门信号”均为文本规则编码，不等同于真实录用结果，也不构成因果证明。</p>
+        <p><strong>宏观与示意：</strong>26.6% 与 18.6% 来自原始策划文档援引报告，分开展示，不暗示二者可相加。四象限岗位图为依据报告结论与岗位任务特征绘制的示意定位，不代表原始指数精确赋值。</p>
+        <p><strong>采访与 AI：</strong>本页未虚构人物采访或引语；“人物追问”是报道下一步要完成的采访问题。AI 用于辅助结构、代码与文字润色，所有数据均回到原始快照和来源页面核验。</p>
+        <p>配图来自 Unsplash，用作新闻视觉示意。图片素材编号：<code>1522071820081-009f0129c71c</code>、<code>1523240795612-9a054b0db644</code>、<code>1522202176988-66273c2fd55f</code>、<code>1498050108023-c5249f4df085</code>、<code>1521737711867-e3b97375f902</code>、<code>1541339907198-e08756dedf3f</code>；遵循 <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a>。</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>第一级 · 数据新闻</span>
+      <span>AI 没有消灭职业，却抽走了新人的台阶</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </footer>
+
+  <div class="decoder-toast" id="decoderToast" role="status" aria-live="polite"></div>
+  <button class="back-to-top" id="backToTop" type="button" aria-label="回到页面顶部">↑</button>
+
+  <noscript>
+    <div class="noscript-note">本页面的交互图表需要启用 JavaScript。核心数字和正文仍可正常阅读。</div>
+  </noscript>
+
+  <script src="assets/js/data-lab.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
